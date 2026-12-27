@@ -1,10 +1,9 @@
 -- -----------------------------------------------------
 -- Schema fullstack
 -- -----------------------------------------------------
-DROP SCHEMA IF EXISTS `vinodses_ecomm`;
-
-CREATE SCHEMA `vinodses_ecomm`;
-USE `vinodses_ecomm` ;
+DROP SCHEMA IF EXISTS `products_db`;
+CREATE SCHEMA `products_db`;
+USE `products_db`;
 
 -- -----------------------------------------------------
 -- Table `fullstack`.`product_category`
