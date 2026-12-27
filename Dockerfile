@@ -1,10 +1,9 @@
+FROM eclipse-temurin:17-jdk
 
-FROM tomcat:10.1-jdk17
+WORKDIR /app
 
-RUN rm -rf /usr/local/tomcat/webapps/*
-
-COPY target/products_api.war /usr/local/tomcat/webapps/ROOT.war
+COPY target/products_api.jar app.jar
 
 EXPOSE 8080
 
-CMD ["catalina.sh", "run"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
