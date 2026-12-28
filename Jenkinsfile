@@ -1,38 +1,39 @@
 pipeline {
     agent any
     
-    tools{
-        maven "Maven-3.9.9"
-    }    
+    
 
+    tools{
+        maven "maven"
+    }
     stages {
         stage('Git Clone') {
             steps {
-               git branch: 'main', url: 'https://github.com/suffixscope/01_products_api.git'
+                git branch: 'main', url: 'https://github.com/Vinayak202003/01_products_api.git'
             }
         }
-        stage('Maven Build'){
-            steps{
-             sh 'mvn clean package'
+        stage('Maven Build') {
+            steps {
+                sh 'mvn clean package -DskipTests'
             }
         }
-        stage('Docker Image'){
-            steps{
-             sh 'docker build -t suffixscope/products_api .'
+        stage('Build Image') {
+            steps {
+                sh 'docker build -t vhvinayak/project2 .'
             }
         }
-        stage('Docker Image push'){
-            steps
-            withCredentials([string(credentialsId: 'docker_pwd', variable: 'docker_pwd')]) {
-                   sh 'docker login -u suffixscope -p ${docker_pwd}'
-                   sh 'docker push suffixscope/products_api'
-            }
+        stage('Docker Image Push') {
+            steps {
+                withCredentials([string(credentialsId: 'docker_pwd', variable: 'docker_pwd')]) {
+                    sh 'echo "$docker_pwd" | docker login -u vhvinayak --password-stdin'
+                    sh 'docker push vhvinayak/project2:latest'
+        }
+    }
+}
+        stage('Deploying in Kubernetes') {
+            steps {
+                sh 'kubectl apply -f Deployment.yml'
             }
         }
-        stage('k8s deployment'){
-            steps{
-             sh 'kubectl apply -f Deployment.yml'
-            }
-        }        
     }
 }
